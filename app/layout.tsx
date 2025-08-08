@@ -1,5 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -9,6 +10,11 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -25,9 +31,87 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={` ${inter.className} ${geistSans.variable} ${geistMono.variable} antialiased  flex flex-col items-center gap-8 w-full`}
       >
+        <nav className="flex md:justify-between w-full px-20 py-14 sm:items-end items-center container absolute top-0">
+          <p>Site name</p>
+          <div className="flex  gap-6  items-center">
+            <p>
+              <Link href="/Article" className="text-blue-400">
+                Article
+              </Link>
+            </p>
+            <p>
+              <Link href="/About" className="text-blue-400">
+                About
+              </Link>
+            </p>
+            <p>
+              <Link href="/Product" className="text-blue-400">
+                Product
+              </Link>
+            </p>
+            <p>
+              <Link href="/Shop" className="text-blue-400">
+                Shop
+              </Link>
+            </p>
+            <button className="flex items-center   bg-black text-white rounded-lg  px-6 py-[14px]">
+              Button
+            </button>
+          </div>
+        </nav>
+
         {children}
+        <footer className="flex flex-col md:flex-row w-full gap-20 md:gap-55  justify-between container px-20 py-12 border-t-[1px] border-t-gray-200">
+          <div className="flex flex-col gap-20 w-full">
+            <p>Site name</p>
+            <div className="flex gap-2">
+              <img src="images/Icon.png" alt="first-icon" className="w-6 h-6" />
+              <img
+                src="images/Icon2.png"
+                alt="second-icon"
+                className="w-6 h-6"
+              />
+              <img
+                src="images/Icon3.png"
+                alt="third-icon"
+                className="w-6 h-6"
+              />
+              <img
+                src="images/Icon4.png"
+                alt="fourth-icon"
+                className="w-6 h-6"
+              />
+            </div>
+          </div>
+          <div className="flex gap-20">
+            <div className="flex flex-col gap-3">
+              <p>
+                <b>Topic</b>
+              </p>
+              <p>page</p>
+              <p>page</p>
+              <p>page</p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <p>
+                <b>Topic</b>
+              </p>
+              <p>page</p>
+              <p>page</p>
+              <p>page</p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <p>
+                <b>Topic</b>
+              </p>
+              <p>page</p>
+              <p>page</p>
+              <p>page</p>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );

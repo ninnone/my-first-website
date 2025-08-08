@@ -19,7 +19,7 @@ const Page = () => {
             </button>
           </header>
           <img
-            src="images/Hero image.png"
+            src="images/HeroImage.png"
             alt="passion fruit"
             className="w-full object-cover rounded-lg"
           />
